@@ -1,0 +1,9 @@
+{
+	"mcpServers": {
+		"my-mcp-server-1062485e": {
+			"type": "stdio",
+			"command": "C:\\cpptest\\cpptest_2025.2.1\\integration\\mcp\\cpptestmcp.exe",
+			"args": []
+		}
+	}
+}

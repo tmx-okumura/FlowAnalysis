@@ -1,0 +1,109 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<LINK REL="stylesheet" HREF="book.css" TYPE="text/css">
+<TITLE>
+プロジェクトに未使用の変数が含まれるべきではない [OPT-02]
+</TITLE>
+</HEAD>
+<BODY BGCOLOR=#FFFFFF>
+<STRONG>
+プロジェクトに未使用の変数が含まれるべきではない [OPT-02]
+</STRONG>
+<p>
+<BR><BR>
+<STRONG>
+説明
+</STRONG>
+<PRE>
+
+このルールは、ローカル変数が宣言された関数で使用されていない場合、違反を
+レポートします。
+
+
+
+</PRE>
+<STRONG>
+注意
+</STRONG>
+<PRE>
+
+ルールは、ラムダ式でキャプチャされた変数に対しては違反をレポートしません。
+ルールは、ラムダはキャプチャしたすべての変数を使用するとみなします。
+
+ルールはユーザー定義のコンストラクターまたはユーザー定義のデストラクターを持つ
+クラス型の変数に対しては、後で使用されていなくても違反をレポートしません。
+
+ルールは、テンプレート関数インスタンス内のすべての廃棄文 (constexpr if 文の
+'statement-false' または'statement-true') で変数が使用される可能性があると
+みなします。結果として、一部の本当の違反がレポートされない可能性があります。
+
+
+
+</PRE>
+<STRONG>
+利点
+</STRONG>
+<PRE>
+
+コードの効率と可読性の向上に役立ちます。
+
+
+
+</PRE>
+<STRONG>
+サンプルコード
+</STRONG>
+<PRE>
+
+class A
+{
+public:
+    void fm1();
+};
+
+void f1()
+{
+    A a;            // 違反
+    int var = 0;    // 違反
+}
+
+class B
+{
+public:
+    B();
+};
+
+int f2()
+{
+    A a;            // OK
+    B b;            // OK
+    int var = 0;    // OK
+
+    a.fm1();
+    return var + 1;
+}
+
+
+
+</PRE>
+<STRONG>
+関連資料
+</STRONG>
+<PRE>
+
+1. JOINT STRIKE FIGHTER, AIR VEHICLE, C++ CODING STANDARDS
+   Chapter 4.16 Initialization, AV Rule 143
+
+2. MISRA C++:2023 Guidelines for the use of C++17 in critical systems
+   Rule 0.2.1 Variables with limited visibility should be used at least once
+
+3. MISRA C:2012 Guidelines for the use of the C language in critical systems
+   Rule 2.8 A project should not contain unused object definitions
+
+4. MISRA C:2025 Guidelines for the use of the C language in critical systems
+   Rule 2.8 A project should not contain unused object definitions
+
+</PRE>
+</BODY>
+</HTML>

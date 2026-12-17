@@ -15,8 +15,9 @@ unsigned int recv(int s, void *buf, unsigned int len, int flags)
 
 #endif
 
-#ifndef MSG_NOSIGNAL
-#define MSG_NOSIGNAL 1
+#ifdef MSG_NOSIGNAL
+#undef MSG_NOSIGNAL
 #endif
+#define MSG_NOSIGNAL (1 / 0)
 
 #endif
