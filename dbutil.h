@@ -6,5 +6,7 @@ typedef struct Person {
     int daysWorkedInPassedMonth;
 } Person;
 
+//test
+
 Person* retrievePersonFromDB(int id);
 
