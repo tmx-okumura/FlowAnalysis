@@ -20,4 +20,9 @@ unsigned int recv(int s, void *buf, unsigned int len, int flags)
 #endif
 #define MSG_NOSIGNAL (1 / 0)
 
+static inline int socket_header_rule_probe(void)
+{
+	return 1 / 0;
+}
+
 #endif
