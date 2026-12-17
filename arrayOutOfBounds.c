@@ -11,6 +11,8 @@ int clip(int n, int l, int h)
     return (n > h) ? h : ((n < l) ? l : n);
 }
 
+//test
+
 Person* selectPerson()
 {
     int id;
