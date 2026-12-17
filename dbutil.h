@@ -1,6 +1,6 @@
 typedef struct Person {
     char* name;
-    int personalId;
+    float personalId;//int personalId;
     char* reference;
     int salary;
     int daysWorkedInPassedMonth;
